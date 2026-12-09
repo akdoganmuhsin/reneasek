@@ -4,7 +4,7 @@ output: github_document
 ---
 
 ## 1. Veri Okuma ve Hazırlık
-
+# burada   normalized vst çıktıları input olarak kullanılıp  seçtiğim beş grup için results table oluşturup bunları ma plot volcano plot ve heatmap oluşturma adımları için kullanıyor
 ```{r}
 setwd("C:/Users/Sistem-PC/Desktop/şanslı/ACACAR")
 library(dplyr)
