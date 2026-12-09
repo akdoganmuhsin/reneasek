@@ -5,7 +5,7 @@ output: github_document
 
 ## 1. Veri Okuma ve Hazırlık
 
-'''{r}
+```{r}
 setwd("C:/Users/Sistem-PC/Desktop/şanslı/ACACAR")
 library(dplyr)
 
@@ -39,6 +39,11 @@ for (comp in comparisons) {
       log2FC <= -comp$fc_cut & p_emp < comp$p_cut ~ "Downregulated",
       TRUE ~ "Not Significant"
     ))
+```
+
+
+
+
 '''
 
   results_list[[comp$treat]] <- list(data = df, info = comp)
