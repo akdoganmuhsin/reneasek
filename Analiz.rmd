@@ -3,6 +3,9 @@ title: "Analiz Notları ve Kod Parçaları"
 output: github_document
 ---
 
+## 1. Veri Okuma ve Hazırlık
+
+
 setwd("C:/Users/Sistem-PC/Desktop/şanslı/ACACAR")
 library(dplyr)
 
