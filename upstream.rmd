@@ -273,7 +273,78 @@ cat("\n=== Tüm DESeq2 Karşılaştırmaları Başarıyla Tamamlandı ===\n")
 
 ```
 
+###  deseq sonuçları ile elde edilen up regule down regule ve ikisinin toplamı olan genlerin  deg tablosunu oluşturma adımıdır
 
+```{rmd}
+
+
+setwd("C:/Users/Sistem-PC/Desktop/şanslı/ACACAR")
+library(dplyr)
+
+# 1. Ana VST matrisini yükle ve aktif genleri seç
+vst <- as.matrix(read.csv("Normalized_VST_Matrix_12Samples.csv", row.names = 1, check.names = FALSE))
+vst_active <- vst[apply(vst, 1, sd) > 0.1, ]
+
+# 2. Hücre hatlarına özel log2FC ve p-değeri eşiklerini tanımla
+treatments <- c("SOR", "ALPHA", "BETA", "S-ALPHA", "S-BETA")
+cells <- list(
+  list(prefix = "H", cell_name = "Huh7",    ctrl = "H-DMSO", fc_cutoff = 2.0, p_cutoff = 0.01),
+  list(prefix = "M", cell_name = "Mahlavu", ctrl = "M-DMSO", fc_cutoff = 1.5, p_cutoff = 0.01)
+)
+
+summary_rows  <- list()
+all_deg_lists <- list()
+
+for (cell in cells) {
+  for (trt in treatments) {
+    sample_col <- paste0(cell$prefix, "-", trt)
+    ctrl_col   <- cell$ctrl
+
+    # log2FC (Tedavi - DMSO) ve ampirik p-değeri hesabı
+    log2fc <- vst_active[, sample_col] - vst_active[, ctrl_col]
+    z_val  <- as.numeric(scale(log2fc))
+    p_emp  <- 2 * pnorm(-abs(z_val))
+
+    # Hücre hattına özel eşiklerle Up ve Down indekslerini belirle
+    up_idx   <- which(log2fc >=  cell$fc_cutoff & p_emp < cell$p_cutoff)
+    down_idx <- which(log2fc <= -cell$fc_cutoff & p_emp < cell$p_cutoff)
+
+    # 6 sütunlu özet tabloya satır ekle (hangi eşiğin uygulandığını Name sütununa işler)
+    summary_rows[[length(summary_rows) + 1]] <- data.frame(
+      Cell          = cell$cell_name,
+      Name          = sprintf("%s vs %s (|log2FC|>=%.1f, p<%.2f)", sample_col, ctrl_col, cell$fc_cutoff, cell$p_cutoff),
+      Treatment     = trt,
+      `#Up DEGs`    = length(up_idx),
+      `#Down DEGs`  = length(down_idx),
+      `#Total DEGs` = length(up_idx) + length(down_idx),
+      check.names   = FALSE
+    )
+
+    # Anlamlı genleri listeye ekle
+    sig_idx <- c(up_idx, down_idx)
+    if (length(sig_idx) > 0) {
+      all_deg_lists[[sample_col]] <- data.frame(
+        Cell        = cell$cell_name,
+        Treatment   = trt,
+        Gene        = rownames(vst_active)[sig_idx],
+        log2FC      = round(log2fc[sig_idx], 3),
+        Empirical_p = signif(p_emp[sig_idx], 3),
+        Regulation  = ifelse(log2fc[sig_idx] > 0, "Up", "Down"),
+        row.names   = NULL
+      ) %>% arrange(desc(abs(log2FC)))
+    }
+  }
+}
+
+# 3. Sonuçları birleştir, görüntüle ve CSV olarak kaydet
+treatment_deg_table  <- bind_rows(summary_rows)
+all_treatments_genes <- bind_rows(all_deg_lists)
+
+print(treatment_deg_table)
+View(treatment_deg_table)
+
+write.csv(treatment_deg_table,  "Summary_All_Treatments_CustomCutoffs_Table.csv", row.names = FALSE)
+write.csv(all_treatments_genes, "All_Treatments_CustomCutoffs_Genes_List.csv",  row.names = FALSE)
 
 
 
