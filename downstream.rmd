@@ -16,7 +16,7 @@ comparisons <- list(
   list(treat = "H-ALPHA",   ctrl = "H-DMSO", fc_cut = 2.0, p_cut = 0.01),
   list(treat = "H-SOR",     ctrl = "H-DMSO", fc_cut = 2.0, p_cut = 0.01),
   list(treat = "M-S-BETA",  ctrl = "M-DMSO", fc_cut = 1.5, p_cut = 0.01),
-  list(treat = "M-S-ALPHA", ctrl = "M-DMSO", fc_cut = 1.5, p_cut = 0.01)
+  list(treat = "H-S-ALPHA", ctrl = "M-DMSO", fc_cut = 1.5, p_cut = 0.01)
 )
 
 dir.create("STRING_Inputs", showWarnings = FALSE)
