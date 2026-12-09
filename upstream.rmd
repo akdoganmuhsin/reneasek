@@ -30,6 +30,10 @@ samples_df <- data.frame(FASTQ_File = fastq_files, stringsAsFactors = FALSE) %>%
 
 ```
 
+
+## Rsubread ile featurecount ve genecount özelliklerini çıkarma
+
+
 ```{rmd}
 
 
