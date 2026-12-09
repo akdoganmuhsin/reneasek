@@ -1,1 +1,288 @@
+## data frame oluşturma ve devamında rsubread kullanarak gene count oluşturma adımlarını içerir
+
+
+
+## dataframe oluşturma
+
+```{r}
+
+library(dplyr)
+library(stringr)
+
+# 1. Klasördeki tüm FASTQ dosyalarını listele
+fastq_files <- list.files(path = "Raw_Reads", pattern = "\\.fq(\\.gz)?$", full.names = TRUE)
+
+# 2. 3 haneli ID'leri (109-121) biyolojik koşul isimleriyle eşleştiren sözlük tablosu
+sample_map <- data.frame(
+  Sample_ID = c("109", "110", "111", "112", "113", "114",
+                "115", "116", "117", "118", "119", "121"),
+  Sample_Name = c("H-DMSO", "H-SOR", "H-ALPHA", "H-S-ALPHA", "H-BETA", "H-S-BETA",
+                  "M-DMSO", "M-SOR", "M-ALPHA", "M-S-ALPHA", "M-BETA", "M-S-BETA"),
+  stringsAsFactors = FALSE
+)
+
+# 3. Dosya yollarından regex (?<=-)\d{3}(?=_L) ile ID'yi çekip samples_df tablosunu kur
+samples_df <- data.frame(FASTQ_File = fastq_files, stringsAsFactors = FALSE) %>%
+  mutate(Sample_ID = str_extract(basename(FASTQ_File), "(?<=-)\\d{3}(?=_L)")) %>%
+  inner_join(sample_map, by = "Sample_ID") %>%
+  mutate(BAM_File = file.path("BAM_Output", paste0(Sample_Name, ".bam")))
+
+
+```
+
+```{rmd}
+
+
+
+library(Rsubread)
+
+# 1. Çalışma Dizini
+setwd("/arf/scratch/muakdogan/acacar/Raw_Reads")
+#hpc ortamında dosyaların bulunduğu ilgili klasöre yolu tanımlıyorum
+
+# 2. Numune Kod Listesi ve Eşleşme Matrisi
+sample_map <- c(
+  "109" = "H-DMSO",
+  "110" = "H-SOR",
+  "111" = "H-ALPHA",
+  "112" = "H-S-ALPHA",
+  "113" = "H-BETA",
+  "114" = "H-S-BETA",
+  "115" = "M-DMSO",
+  "116" = "M-SOR",
+  "117" = "M-ALPHA",
+  "118" = "M-S-ALPHA",
+  "119" = "M-BETA",
+  "121" = "M-S-BETA"
+)
+
+#yukarda huh7 ve mahlavu hücre hatlarına ait 12 farklı deney grubu mevcuttur.
+#bunarın arasında dmso (çözücü) ve sorafenib ilacı ile multi-kinase inhibitor değişik iki versiyonu olan alpha ve beta moleküler etkileşimlerini içeren deney grupları mevcuttur.
+
+# 3. FASTQ Eşleştirme (Base R Regex)
+fastq_files <- list.files(pattern = "\\.fq\\.gz$", full.names = FALSE)
+
+samples_df <- data.frame(Filename = fastq_files, stringsAsFactors = FALSE)
+samples_df$ID <- sub(".*-([0-9]{3})_L.*", "\\1", samples_df$Filename)
+samples_df$SampleName <- sample_map[samples_df$ID]
+
+cat("--- Numune Eşleşme Tablosu ---\n")
+print(samples_df)
+
+# 4. Referans Genom İndeksleme
+ref_fasta <- "/arf/scratch/muakdogan/acacar/reference.fa"
+index_prefix <- "reference_index"
+
+if(!file.exists(paste0(index_prefix, ".files"))) {
+  cat("\nReferans genom indeksi oluşturuluyor...\n")
+  buildindex(basename = index_prefix, reference = ref_fasta)
+} else {
+  cat("\nMevcut referans genom indeksi kullanılıyor.\n")
+}
+
+# ilgili okumaları üç milyar bazlık genomda doğrudan aramak imkansızdır, bu yüzden genom öncelikle indekslenir.
+# seed and vote adı da verilen bu yöntem genomu kısa alt dizilere böler k-mer. ve bu alt diziler ilgili hizalama sonucu en çok uyan yere yerleştirilir.
+#reference.fa dosyası ilgili genomun fasta formatındaki dizilimidir.
+#buildindex yöntemiyle indexler bir kere oluşturulur.
+
+# 5. Rsubread Alignment
+
+#hizalama kısmında ise c() boş vektörü yer alır
+# kalite skoru 33 olarak da yer alıyor burada (sanger okumasına göre)
+#hizalama çıktısı bam olarak kaydedilir. Binary alignment file olarak yer alır.
+
+bam_files <- c()
+for(i in 1:nrow(samples_df)) {
+  fq <- samples_df$Filename[i]
+  sname <- samples_df$SampleName[i]
+  out_bam <- paste0(sname, ".BAM")
+
+  cat(paste0("\n[", i, "/", nrow(samples_df), "] Hizalanıyor: ", sname, "\n"))
+
+  align(
+    index = index_prefix,
+    readfile1 = fq,
+    output_file = out_bam,
+    phredOffset = 33,
+    nthreads = 56
+  )
+  bam_files <- c(bam_files, out_bam)
+}
+
+# 6. Gen Sayımı (featureCounts)
+#hangi genlerin artıp hangilerinin azaldığı ve ifade farklılıkları ile ilgil bir yöntemdir.
+#rsubread yazılımı temel olarak bam dosyalarının üretildiği ve buildindex(), align(), subjunc() fonksiyonlarını da içerir.
+
+#featurecounts aracı ise bam'daki okumaları genlere atayıp sayar.
+#featurecounts içerisinde üç adet girdi birleşir bunlar bam dosyası gtf dosyası ve ilgili dosya ayarlarıdır.
+# ilk olarak gtf dosyası okunur sadece exon satırları alınır.
+#ekzonlar gene göre gruplandırılır
+#her okuma kontrol edilir.
+#örtüşme varsa o genin sayacı +1 olur ayrıca genin farklı ekzonlarına düşen okumaları tek bir sayıda toplanır.
+# ilgili counts ve gen için bir sayım matrisi oluşturulur
+# hizalanmış her okumanın koordinatı anotasyon GTF dosyasında bir gen ile kesişiyor mu diye kontrol edilir.
+#aşağıda parametrelere dikkatli bakmak gerekir mesela bizim dosya pairedend değil.
+
+gtf_file <- "/arf/scratch/muakdogan/acacar/annotation.gtf"
+
+cat("\n--- featureCounts Çalıştırılıyor ---\n")
+fc_result <- featureCounts(
+  files = bam_files,
+  annot.ext = gtf_file,
+  isGTFAnnotationFile = TRUE,
+  isPairedEnd = FALSE,
+  nthreads = 56
+)
+
+colnames(fc_result$counts) <- samples_df$SampleName
+
+# 7. Çıktı Kayıt
+
+
+cat("\nSonuçlar kaydediliyor...\n")
+saveRDS(fc_result, file = "featureCounts_results.rds")
+write.table(fc_result$counts, file = "gene_read_counts.txt", sep = "\t", quote = FALSE, col.names = NA)
+cat("\n=== İşlem Başarıyla Tamamlandı ===\n")
+
+#aşağıdaki yapılar fc_results çıktısı olarak ortaya çıkıyor
+# counts ksımında gen ve numune sayım metrisi elde edilir
+# anotasyon kısmında ise gen ID, kromozom, başlangıç/bitiş strand uzunlukları yer alır.
+#targets ise girdi dosyası olan bam dosyasının adıdır.
+#stat dosyası ise burada atanan/atanmayan dosya yapıları için, kalite kontrolü açısından önemlidir.
+
+
+
+
+```
+
+
+
+
+
+
+## deseq analizi adımları
+
+
+
+```{rmd}
+
+
+
+library(DESeq2)
+library(ggplot2)
+
+# 1. Çalışma Dizini
+setwd("/arf/scratch/muakdogan/acacar/Raw_Reads")
+
+
+#analizin devam eden bu kısmında gene_read_counts dosyalarının da input olarak kullanıldığı ve bu doğrultuda analizlerin devam ettirildiği süreçtir.
+# 2. Sayım Matrisini Oku
+counts <- read.table("gene_read_counts.txt", header = TRUE, row.names = 1, check.names = FALSE)
+
+# Numune İsimleri ve Grupların Tanımlanması
+sample_names <- colnames(counts)
+
+cell_type <- ifelse(grepl("^H-", sample_names), "H", "M")
+treatment <- sub("^[HM]-", "", sample_names)
+treatment <- gsub("-", "_", treatment)
+
+colData <- data.frame(
+  row.names = sample_names,
+  CellType = factor(cell_type),
+  Treatment = factor(treatment, levels = c("DMSO", "SOR", "ALPHA", "S_ALPHA", "BETA", "S_BETA"))
+)
+
+cat("--- Deneysel Tasarım Matrisi (colData) ---\n")
+print(colData)
+
+# 3. DESeqDataSet Nesnesini Oluştur ve Filtrele
+
+
+dds <- DESeqDataSetFromMatrix(
+  countData = counts,
+  colData = colData,
+  design = ~ CellType + Treatment
+)
+#design kısmı burada hücre hattı ve tedavi yönteminin birleştirildiği şekilde tanımlanır.
+keep <- rowSums(counts(dds)) >= 10
+#burada filtreleme adımı mevcut 10dan az olan okuma sayılı genler atılıyor.
+dds <- dds[keep,]
+
+# 4. DESeq2 Analizini Çalıştır
+dds <- DESeq(dds)   # tek satırın yaptığı üç iş
+#ilgili kısmın size factor normalizasyon(derinlik farkları düzeltilmesi)
+#dispersiyon tahmini, varyans parametresi ve shrinkage ile ilgili tahminler yapar.
+# model uydurma ve wald testi her gen için katsayıların ve
+#anlamlılığın hesaplanması
+
+# 5. PCA Grafiğini Kaydet
+#burada variance stabilizing transformation görüyoruz
+#ham sayımlar varyansı log benzeri ölçeğe dönüştürür(ortalamaya bağımlı olmaktan çıkarır)
+vsd <- vst(dds, blind = FALSE)
+pca_data <- plotPCA(vsd, intgroup = c("CellType", "Treatment"), returnData = TRUE)
+percentVar <- round(100 * attr(pca_data, "percentVar"))
+#üst kısımda blind false demek grup farklarının varyansa dahil edilmesi demek. true olsaydı tamamen tarafsız olurdu
+pca_plot <- ggplot(pca_data, aes(PC1, PC2, color = Treatment, shape = CellType)) +
+  geom_point(size = 4) +
+  xlab(paste0("PC1: ", percentVar[1], "% variance")) +
+  ylab(paste0("PC2: ", percentVar[2], "% variance")) +
+  ggtitle("PCA - RNA-Seq Numune Dağılımları") +
+  theme_minimal()
+
+ggsave("PCA_plot.png", plot = pca_plot, width = 7, height = 5)
+
+# 6. Toplu Karşılaştırma Döngüsü (Contrasts)
+contrasts_list <- list(
+  "SOR_vs_DMSO"     = c("Treatment", "SOR", "DMSO"),
+  "ALPHA_vs_DMSO"   = c("Treatment", "ALPHA", "DMSO"),
+  "S_ALPHA_vs_DMSO" = c("Treatment", "S_ALPHA", "DMSO"),
+  "BETA_vs_DMSO"    = c("Treatment", "BETA", "DMSO"),
+  "S_BETA_vs_DMSO"  = c("Treatment", "S_BETA", "DMSO"),
+  "S_ALPHA_vs_ALPHA"= c("Treatment", "S_ALPHA", "ALPHA"),
+  "S_BETA_vs_BETA"  = c("Treatment", "S_BETA", "BETA")
+)
+#  yukarda da görüldüğü gibi bu vektör faktör, pay ve payda olacak şekilde bir karşılaştırmanın yapıldığı ele alındığı şekildir.
+summary_stats <- data.frame(Comparison = character(), Total_DEG = integer(), stringsAsFactors = FALSE)
+
+cat("\n=== Karşılaştırmalar Hesaplanıyor ===\n")
+for(c_name in names(contrasts_list)) {
+  res <- results(dds, contrast = contrasts_list[[c_name]])
+  res_ordered <- res[order(res$padj), ]
+  sig_genes <- subset(res_ordered, padj < 0.05 & abs(log2FoldChange) > 1)
+
+  # Çıktıları csv olarak kaydet
+  write.csv(as.data.frame(res_ordered), file = paste0("DESeq2_all_", c_name, ".csv"))
+  write.csv(as.data.frame(sig_genes), file = paste0("DESeq2_sig_", c_name, ".csv"))
+
+  deg_count <- nrow(sig_genes)
+  summary_stats <- rbind(summary_stats, data.frame(Comparison = c_name, Total_DEG = deg_count))
+  cat(sprintf("[ %-18s ] -> Anlamlı Gen Sayısı (padj < 0.05 & |log2FC| > 1): %d\n", c_name, deg_count))
+}
+
+write.csv(summary_stats, file = "DESeq2_summary_DEG_counts.csv", row.names = FALSE)
+cat("\n=== Tüm DESeq2 Karşılaştırmaları Başarıyla Tamamlandı ===\n")
+#lfc shrinkage lfcShrink() olmadığı için düşük sayımlı genlerde log2FC şişkin olabilir
+# 12 numune var burada da replikat yok 2 hücre hattı ile 5 tedavi var yani toplamda yedi katsayı var 12 örnekten geriye beş serbestlik derecesi kalıyor. istatistiksel güvenin sınırlı olduğundan bahsedilmiş.
+
+
+
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
