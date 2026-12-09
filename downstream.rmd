@@ -43,7 +43,9 @@ for (comp in comparisons) {
 
 
 ```
-
-
-
+# [+] H-S-BETA   -> UP: 351 | DOWN: 155 | ALL: 506 gen kaydedildi.
+# [+] H-ALPHA    -> UP: 489 | DOWN:  24 | ALL: 513 gen kaydedildi.
+# [+] H-SOR      -> UP: 288 | DOWN: 144 | ALL: 432 gen kaydedildi.
+# [+] M-S-BETA   -> UP:  30 | DOWN: 163 | ALL: 193 gen kaydedildi.
+# [+] H-S-ALPHA  -> UP: 199 | DOWN: 346 | ALL: 545 gen kaydedildi.
 
