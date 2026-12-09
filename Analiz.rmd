@@ -43,3 +43,9 @@ for (comp in comparisons) {
   results_list[[comp$treat]] <- list(data = df, info = comp)
 }
 ```
+## MA Plot Oluşturma Adımı
+
+```{r}
+
+
+```
