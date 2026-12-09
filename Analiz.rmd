@@ -43,9 +43,112 @@ for (comp in comparisons) {
   results_list[[comp$treat]] <- list(data = df, info = comp)
 }
 ```
+## Volcano Plot Oluşturma Adımı
+
+```{r}
+library(ggplot2)
+library(dplyr)
+
+color_map <- c("Upregulated" = "#b2182b", "Downregulated" = "#2166ac", "Not Significant" = "grey80")
+pdf("Selected_5Groups_Volcano_Plots.pdf", width = 7.5, height = 6)
+
+for (res in results_list) {
+  df <- res$data; comp <- res$info
+  label_df <- df %>% filter(Status != "Not Significant") %>% arrange(p_emp) %>% slice_head(n = 10)
+
+  p <- ggplot(df, aes(x = log2FC, y = negLogP, color = Status)) +
+    geom_point(alpha = 0.65, size = 1.4) +
+    scale_color_manual(values = color_map) +
+    geom_vline(xintercept = c(-comp$fc_cut, comp$fc_cut), linetype = "dashed", color = "grey40") +
+    geom_hline(yintercept = -log10(comp$p_cut), linetype = "dashed", color = "grey40") +
+    geom_text(data = label_df, aes(label = Gene), size = 3, vjust = -0.6, color = "black", check_overlap = TRUE) +
+    theme_classic(base_size = 12) +
+    labs(
+      title    = sprintf("Volcano Plot: %s vs %s (%s)", comp$treat, comp$ctrl, comp$cell),
+      subtitle = sprintf("Up: %d | Down: %d", sum(df$Status == "Upregulated"), sum(df$Status == "Downregulated")),
+      x = "log2 Fold-Change", y = "-log10(Empirical p-value)", color = NULL
+    ) +
+    theme(legend.position = "top")
+
+  print(p)
+}
+dev.off()
+
+```
+
+
+
 ## MA Plot Oluşturma Adımı
 
 ```{r}
+library(ggplot2)
+library(dplyr)
+
+color_map <- c("Upregulated" = "#b2182b", "Downregulated" = "#2166ac", "Not Significant" = "grey80")
+pdf("Selected_5Groups_MA_Plots.pdf", width = 7.5, height = 6)
+
+for (res in results_list) {
+  df <- res$data; comp <- res$info
+  label_df <- df %>% filter(Status != "Not Significant") %>% arrange(p_emp) %>% slice_head(n = 10)
+
+  p <- ggplot(df, aes(x = A, y = log2FC, color = Status)) +
+    geom_point(alpha = 0.65, size = 1.4) +
+    scale_color_manual(values = color_map) +
+    geom_hline(yintercept = 0, color = "black", linewidth = 0.6) +
+    geom_hline(yintercept = c(-comp$fc_cut, comp$fc_cut), linetype = "dashed", color = "grey40") +
+    geom_text(data = label_df, aes(label = Gene), size = 3, vjust = -0.6, color = "black", check_overlap = TRUE) +
+    theme_classic(base_size = 12) +
+    labs(
+      title    = sprintf("MA Plot: %s vs %s (%s)", comp$treat, comp$ctrl, comp$cell),
+      subtitle = sprintf("Up: %d | Down: %d", sum(df$Status == "Upregulated"), sum(df$Status == "Downregulated")),
+      x = "Mean Expression (log2 VST)", y = "log2 Fold-Change", color = NULL
+    ) +
+    theme(legend.position = "top")
+
+  print(p)
+}
+dev.off()
 
 
 ```
+
+
+
+## Heatmap Oluşturma Adımı
+
+
+```{r}
+
+library(pheatmap)
+library(dplyr)
+
+top_genes <- unique(unlist(lapply(results_list, function(res) {
+  res$data %>% filter(Status != "Not Significant") %>% arrange(p_emp) %>% slice_head(n = 15) %>% pull(Gene)
+})))
+
+selected_cols <- c("H-DMSO", "H-S-BETA", "H-ALPHA", "H-SOR", "M-DMSO", "M-S-BETA", "M-S-ALPHA")
+col_anno <- data.frame(Lineage = ifelse(grepl("^H-", selected_cols), "Huh7", "Mahlavu"), row.names = selected_cols)
+anno_colors <- list(Lineage = c(Huh7 = "#2b5c8f", Mahlavu = "#b24745"))
+
+pdf("Selected_5Groups_TopDEGs_Heatmap.pdf", width = 8, height = 10)
+pheatmap(
+  vst_active[top_genes, selected_cols],
+  scale = "row",
+  annotation_col = col_anno,
+  annotation_colors = anno_colors,
+  cluster_cols = FALSE,
+  fontsize_row = 7.5,
+  color = colorRampPalette(c("#2166ac", "#f7f7f7", "#b2182b"))(100),
+  main = sprintf("Top DEGs Across Selected Treatments (n = %d Genes)", length(top_genes))
+)
+dev.off()
+
+```
+
+
+
+
+
+
+
+
