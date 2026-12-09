@@ -1,1 +1,49 @@
+## Normalized vst dosyasını kullanarak result list oluşturan ardından da daha önce belirlediğim 5 grup için STRING analizinde kullanacağım gen listesini veren bir kod
+
+
+```{r}
+
+setwd("C:/Users/Sistem-PC/Desktop/şanslı/ACACAR")
+library(dplyr)
+
+# 1. Veriyi doğrudan dosyadan oku
+vst <- as.matrix(read.csv("Normalized_VST_Matrix_12Samples.csv", row.names = 1, check.names = FALSE))
+vst_active <- vst[apply(vst, 1, sd) > 0.1, ]
+
+# 2. Seçili 5 grup ve hücre hattına özel eşikler
+comparisons <- list(
+  list(treat = "H-S-BETA",  ctrl = "H-DMSO", fc_cut = 2.0, p_cut = 0.01),
+  list(treat = "H-ALPHA",   ctrl = "H-DMSO", fc_cut = 2.0, p_cut = 0.01),
+  list(treat = "H-SOR",     ctrl = "H-DMSO", fc_cut = 2.0, p_cut = 0.01),
+  list(treat = "M-S-BETA",  ctrl = "M-DMSO", fc_cut = 1.5, p_cut = 0.01),
+  list(treat = "M-S-ALPHA", ctrl = "M-DMSO", fc_cut = 1.5, p_cut = 0.01)
+)
+
+dir.create("STRING_Inputs", showWarnings = FALSE)
+
+# 3. Hesapla ve STRING .txt dosyalarını doğrudan kaydet
+for (comp in comparisons) {
+  log2fc <- vst_active[, comp$treat] - vst_active[, comp$ctrl]
+  p_emp  <- 2 * pnorm(-abs(as.numeric(scale(log2fc))))
+  
+  df <- data.frame(Gene = rownames(vst_active), log2FC = log2fc, p_emp = p_emp) %>%
+    arrange(p_emp)
+  
+  up_genes   <- df %>% filter(log2FC >=  comp$fc_cut, p_emp < comp$p_cut) %>% pull(Gene)
+  down_genes <- df %>% filter(log2FC <= -comp$fc_cut, p_emp < comp$p_cut) %>% pull(Gene)
+  all_genes  <- c(up_genes, down_genes)
+  
+  writeLines(up_genes,   sprintf("STRING_Inputs/%s_UP.txt",   comp$treat))
+  writeLines(down_genes, sprintf("STRING_Inputs/%s_DOWN.txt", comp$treat))
+  writeLines(all_genes,  sprintf("STRING_Inputs/%s_ALL.txt",  comp$treat))
+  
+  cat(sprintf("[+] %-10s -> UP: %3d | DOWN: %3d | ALL: %3d gen kaydedildi.\n",
+              comp$treat, length(up_genes), length(down_genes), length(all_genes)))
+}
+
+
+```
+
+
+
 
