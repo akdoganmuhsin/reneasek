@@ -7,19 +7,37 @@ to be significantly possess genes that are down-regulated. Moreover, M-S-Beta an
 
 
 
+**Verification Data**
+
+
+| Cell Line | Treatment | UP Reg. Gen. | Down Reg. Gen. | Total DEGs |
+| :--- | :--- | :---: | :---: | :---: |
+| **Huh7** | SOR | 288 | 144 | 432 |
+| **Huh7** | Alpha | 489 | 24 | 513 |
+| **Huh7** | Beta | 5 | 6 | 11 |
+| **Huh7** | S-Alpha | 199 | 346 | 545 |
+| **Huh7** | S-Beta | 351 | 155 | 506 |
+| **Mahlavu** | SOR | 37 | 14 | 51 |
+| **Mahlavu** | Alpha | 377 | 70 | 447 |
+| **Mahlavu** | Beta | 3 | 8 | 11 |
+| **Mahlavu** | S-Alpha | 410 | 68 | 478 |
+| **Mahlavu** | S-Beta | 30 | 163 | 193 |
+
+
+
 **Source Data**
 
 
 | Cell Line | Treatment | UP Reg. Gen. | Down Reg. Gen. | Total DEGs |
 | :--- | :--- | :---: | :---: | :---: |
-| **Huh7** | SOR | 0 | 0 | 0 |
-| **Huh7** | Alpha | 0 | 0 | 0 |
-| **Huh7** | Beta | 0 | 0 | 0 |
-| **Huh7** | S-Alpha | 0 | 0 | 0 |
-| **Huh7** | S-Beta | 0 | 0 | 0 |
-| **Mahlavu** | SOR | 0 | 0 | 0 |
-| **Mahlavu** | Alpha | 0 | 0 | 0 |
-| **Mahlavu** | Beta | 0 | 0 | 0 |
-| **Mahlavu** | S-Alpha | 0 | 0 | 0 |
-| **Mahlavu** | S-Beta | 0 | 0 | 0 |
+| **Huh7** | Alpha  | 139 | 52 | 191 |
+| **Huh7** | Beta | 4 | 1 | 5 |
+| **Huh7** | S-Alpha | 16 | 171 | 187 |
+| **Huh7** | S-Beta | 162 | 62 | 224 |
+| **Huh7** | SOR | 127 | 71 | 198 |
+| **Mahlavu** | Alpha | 66 | 39 | 105 |
+| **Mahlavu** | Beta | 3 | 3 | 6 |
+| **Mahlavu** | S-Alpha | 240 | 205 | 445 |
+| **Mahlavu** | S-Beta | 2 | 103 | 105 |
+| **Mahlavu** | SOR | 17 | 21 | 38 |
 
