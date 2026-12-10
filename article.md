@@ -60,7 +60,7 @@ to be significantly possess genes that are down-regulated. Moreover, M-S-Beta an
 </tr>
 </table>
 
-## Pearson Correlation Analysis Eksik Kaldı
+## Pearson Correlation Analysis 
 ## Prize Collecting Steiner Tree
 
 
