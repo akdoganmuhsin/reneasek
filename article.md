@@ -64,9 +64,11 @@ _Table 1 explains results to the differentially expressed gene values of both  s
 <br>
 <br>
 <br>
-## MA Plot - Volcano Plot - Heatmap - GO and KEGG Enrichment Analysis 
-## Pearson Correlation Analysis 
-## Prize Collecting Steiner Tree
+# MA Plot - Volcano Plot - Heatmap - GO and KEGG Enrichment Analysis 
+<br>
+# Pearson Correlation Analysis 
+<br>
+# Prize Collecting Steiner Tree
 
 
 
