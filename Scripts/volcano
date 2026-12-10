@@ -1,0 +1,30 @@
+```{r}
+library(ggplot2)
+library(dplyr)
+
+color_map <- c("Upregulated" = "#b2182b", "Downregulated" = "#2166ac", "Not Significant" = "grey80")
+pdf("Selected_5Groups_Volcano_Plots.pdf", width = 7.5, height = 6)
+
+for (res in results_list) {
+  df <- res$data; comp <- res$info
+  label_df <- df %>% filter(Status != "Not Significant") %>% arrange(p_emp) %>% slice_head(n = 10)
+
+  p <- ggplot(df, aes(x = log2FC, y = negLogP, color = Status)) +
+    geom_point(alpha = 0.65, size = 1.4) +
+    scale_color_manual(values = color_map) +
+    geom_vline(xintercept = c(-comp$fc_cut, comp$fc_cut), linetype = "dashed", color = "grey40") +
+    geom_hline(yintercept = -log10(comp$p_cut), linetype = "dashed", color = "grey40") +
+    geom_text(data = label_df, aes(label = Gene), size = 3, vjust = -0.6, color = "black", check_overlap = TRUE) +
+    theme_classic(base_size = 12) +
+    labs(
+      title    = sprintf("Volcano Plot: %s vs %s (%s)", comp$treat, comp$ctrl, comp$cell),
+      subtitle = sprintf("Up: %d | Down: %d", sum(df$Status == "Upregulated"), sum(df$Status == "Downregulated")),
+      x = "log2 Fold-Change", y = "-log10(Empirical p-value)", color = NULL
+    ) +
+    theme(legend.position = "top")
+
+  print(p)
+}
+dev.off()
+
+```{r}
