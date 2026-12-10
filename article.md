@@ -6,6 +6,10 @@ are found the be significantly includes genes that are upregulated while H-Beta 
 to be significantly possess genes that are down-regulated. Moreover, M-S-Beta and H-S-Alpha are the two groups that are prominently downregulated ones.
 
 
+# Methods and Workflow
+
+**Raw Fastq Files  -- Gene Count -- Deseq -- Visualisation -- Enrichment Analysis -- PPI Analysis**
+
 
 <table>
 <tr>
