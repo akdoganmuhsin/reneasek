@@ -10,4 +10,17 @@ to be significantly possess genes that are down-regulated. Moreover, M-S-Beta an
 **Source Data**
 
 
-| Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Cell Line | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Huh7 | SOR | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Huh7 | Alpha| UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Huh7 | Beta | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Huh7 | S-Alpha| UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Huh7 | S-Beta | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Huh7 | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Mahlavu | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Mahlavu | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Mahlavu | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Mahlavu | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Mahlavu | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+|Mahlavu | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+
