@@ -10,17 +10,16 @@ to be significantly possess genes that are down-regulated. Moreover, M-S-Beta an
 **Source Data**
 
 
-|Cell Line | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
-|Huh7 | SOR | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
-|Huh7 | Alpha| UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
-|Huh7 | Beta | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
-|Huh7 | S-Alpha| UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
-|Huh7 | S-Beta | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
-|Huh7 | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
-|Mahlavu | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
-|Mahlavu | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
-|Mahlavu | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
-|Mahlavu | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
-|Mahlavu | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
-|Mahlavu | Treatment | UP Reg.Gen. | Down Reg. Gen. | Total DEGs |
+| Cell Line | Treatment | UP Reg. Gen. | Down Reg. Gen. | Total DEGs |
+| :--- | :--- | :---: | :---: | :---: |
+| **Huh7** | SOR | 0 | 0 | 0 |
+| **Huh7** | Alpha | 0 | 0 | 0 |
+| **Huh7** | Beta | 0 | 0 | 0 |
+| **Huh7** | S-Alpha | 0 | 0 | 0 |
+| **Huh7** | S-Beta | 0 | 0 | 0 |
+| **Mahlavu** | SOR | 0 | 0 | 0 |
+| **Mahlavu** | Alpha | 0 | 0 | 0 |
+| **Mahlavu** | Beta | 0 | 0 | 0 |
+| **Mahlavu** | S-Alpha | 0 | 0 | 0 |
+| **Mahlavu** | S-Beta | 0 | 0 | 0 |
 
