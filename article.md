@@ -7,8 +7,29 @@ to be significantly possess genes that are down-regulated. Moreover, M-S-Beta an
 
 
 
-**Verification Data**
+<table>
+<tr>
+<th>Source Data</th>
+<th>Verification Data</th>
+</tr>
+<tr>
+<td>
 
+| Cell Line | Treatment | UP Reg. Gen. | Down Reg. Gen. | Total DEGs |
+| :--- | :--- | :---: | :---: | :---: |
+| **Huh7** | SOR | 127 | 71 | 198 |
+| **Huh7** | Alpha | 139 | 52 | 191 |
+| **Huh7** | Beta | 4 | 1 | 5 |
+| **Huh7** | S-Alpha | 16 | 171 | 187 |
+| **Huh7** | S-Beta | 162 | 62 | 224 |
+| **Mahlavu** | SOR | 17 | 21 | 38 |
+| **Mahlavu** | Alpha | 66 | 39 | 105 |
+| **Mahlavu** | Beta | 3 | 3 | 6 |
+| **Mahlavu** | S-Alpha | 240 | 205 | 445 |
+| **Mahlavu** | S-Beta | 2 | 103 | 105 |
+
+</td>
+<td>
 
 | Cell Line | Treatment | UP Reg. Gen. | Down Reg. Gen. | Total DEGs |
 | :--- | :--- | :---: | :---: | :---: |
@@ -23,21 +44,6 @@ to be significantly possess genes that are down-regulated. Moreover, M-S-Beta an
 | **Mahlavu** | S-Alpha | 410 | 68 | 478 |
 | **Mahlavu** | S-Beta | 30 | 163 | 193 |
 
-
-
-**Source Data**
-
-
-| Cell Line | Treatment | UP Reg. Gen. | Down Reg. Gen. | Total DEGs |
-| :--- | :--- | :---: | :---: | :---: |
-| **Huh7** | Alpha  | 139 | 52 | 191 |
-| **Huh7** | Beta | 4 | 1 | 5 |
-| **Huh7** | S-Alpha | 16 | 171 | 187 |
-| **Huh7** | S-Beta | 162 | 62 | 224 |
-| **Huh7** | SOR | 127 | 71 | 198 |
-| **Mahlavu** | Alpha | 66 | 39 | 105 |
-| **Mahlavu** | Beta | 3 | 3 | 6 |
-| **Mahlavu** | S-Alpha | 240 | 205 | 445 |
-| **Mahlavu** | S-Beta | 2 | 103 | 105 |
-| **Mahlavu** | SOR | 17 | 21 | 38 |
-
+</td>
+</tr>
+</table>
