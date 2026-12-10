@@ -59,7 +59,10 @@ to be significantly possess genes that are down-regulated. Moreover, M-S-Beta an
 </td>
 </tr>
 </table>
-*Table 1 explains results to the differentially expressed gene values of both  source data and verification data. The source data and verification data includes two different cell lines Mahlavu and Huh7. Moreover, Huh7 cell line shows upregulated gene activity under Sorafenib treatment both source and verified data. Furthermore, the alpha treatment of the both cell line shows upregulated gene activity while combinatorial treatment of the S-Beta in both cell line still shows upregulated gene activity dominant. THe S-Alpha treatment of the Huh7 cell line has significant effect in the side of downregulation of genesThe Mahlavu cell line of both source and verified data SOR treatment has increased levels of upregulated genes while Alpha and combinatorial S-Alpha treatments shows the same effect in the direction of upregulation of genes. On the other hand, Mahlavu cell line S-Beta treatment significantly includes the effects of downregulated genes Beta treatment still shows this effect however combination with Sorafenib makes this change very prominent*
+_Table 1 explains results to the differentially expressed gene values of both  source data and verification data. The source data and verification data includes two different cell lines Mahlavu and Huh7. Moreover, Huh7 cell line shows upregulated gene activity under Sorafenib treatment both source and verified data. Furthermore, the alpha treatment of the both cell line shows upregulated gene activity while combinatorial treatment of the S-Beta in both cell line still shows upregulated gene activity dominant. THe S-Alpha treatment of the Huh7 cell line has significant effect in the side of downregulation of genesThe Mahlavu cell line of both source and verified data SOR treatment has increased levels of upregulated genes while Alpha and combinatorial S-Alpha treatments shows the same effect in the direction of upregulation of genes. On the other hand, Mahlavu cell line S-Beta treatment significantly includes the effects of downregulated genes Beta treatment still shows this effect however combination with Sorafenib makes this change very prominent_
+<br>
+<br>
+<br>
 ## Pearson Correlation Analysis 
 ## Prize Collecting Steiner Tree
 
