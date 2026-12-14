@@ -74,6 +74,8 @@ _Table 1 explains results to the differentially expressed gene values of both  s
 
 # Enrichment Analysis
 
+<img width="383" height="484" alt="heatmapEkran Alıntısı" src="https://github.com/user-attachments/assets/0c59045d-2af7-41fd-9be8-05491e282a66" />
+
 
 
 
