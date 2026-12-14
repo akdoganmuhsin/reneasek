@@ -122,11 +122,24 @@ Group 3:
 DUSP6, PCAT2, DHCR7, SCD, MTCO2P2, MT-CO2, MTCO1P40, MIR12136, LDLR, INSIG1, LINC03040, ACTA2, IGFL2-AS1, LINC02582, LOC124902477, ETV5, MTCO1P53, MRC2, KCNE4, EGR1, SPRY4, CPA4, CHAC1, SLC1A5, SOCS1, PCNA, DUSP5
 <br>
 
+EGR1 gene is differentially expressed in different treatment groups. It is downregulated in H-S-Alpha, H-Sor and H-S-Beta groups while it shows a slightly upregulation pattern in H-DMSO, H-Alpha M-DMSO, and M-S-Beta group. Woodson and Hall (2022) states that EGR1 is a transcription factor that belongs to the mammalian cell and has a multifunctional role that is capable to switch on/off gene expression profiles. The stimuli achieved by EGR1 gene is various and range from apoptosis, growth factor change, cytokines and stress related responses. Moreover, it is stated that it has a significant role in the signaling pathways and is considered to be a convergence point. The experimental design conducted in the given article Narci et.al. (2022), different cell lines Huh7 and Mahlavu hepatocellular carninoma cells are treated under different multikinase inhibitors alpha and beta and a fda approved drug sorafenib. Those multikinase inhibitors and drugs has a impact on the pathway PI3K/Akt/mTOR. Observing the change in the expression profile of transcription factor EGR1 it can be observed that H-S-Beta, H-S-Alpha and H-SOR groups downregulate EGR1 gene contrary to the H-DMSO group where EGR1 is upregulated. Woodson and Hall (2022) states that EGR1 has a wide range of roles varying from memory formation and neuronal activity. On the other hand, it becomes a significant researcha area under cancer due to its paradoxical role. This paradoxical role is about its activity as tumor supressor gene or an oncogene. While it is found out gastric and prostate cancer its overexpression in tumor cells than the surrounding tissues, it has a tumor supression gene activity on the other genes such as p53, pten by changing the growth factor acitivity. Skelton, Stan and Luikart (2020) states that PTEN is regulates PI3k/Akt pathway by removing a phosphate group from a lipid molecule and converts PIP3 into PIP2 that resulted in interference to the PI3K and a shotdown in the PI3K/Akt pathway which slows down cell proliferation as a results promotes the apoptosis processes.
 
-
-
-
-
+<br>
+<br>
+#References
+<br>
+<br>
+Woodson, C. M., & Kehn-Hall, K. (2022). Examining the role of EGR1 during viral infections. Frontiers in microbiology, 13, 1020220. 
+https://doi.org/10.3389/fmicb.2022.1020220
+<br>
+<br>
+<br>
+Narci, K., Kahraman, D. C., Koyas, A., Ersahin, T., Tuncbag, N., & Atalay, R. C. (2022). Context dependent isoform specific PI3K inhibition confers drug resistance in hepatocellular carcinoma cells. BMC cancer, 22(1), 320. https://doi.org/10.1186/s12885-022-09357-y
+<br>
+<br>
+Skelton, P. D., Stan, R. V., & Luikart, B. W. (2020). The Role of PTEN in Neurodevelopment. Molecular neuropsychiatry, 5(Suppl 1), 60–71. https://doi.org/10.1159/000504782
+<br>
+<br>
 
 
 
