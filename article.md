@@ -109,6 +109,9 @@ H-S-ALPHA     :   group 1 and group 3 genes were downregulated while group 2 gen
 <br>
 H-SOR         : group2 and group 3 genes downregulated
 <br>
+<br>
+<br>
+<br>
 Group 1:
 PLA2G4C, NRG1, HDAC9, MT1B, RBM24, BIRC3, MT1E, MT2A, CASZ1, NEURL3, MT1X, CXCL10, MT1F, TBX4, CLDN19, MAP2K6, SLC40A1
 <br>
