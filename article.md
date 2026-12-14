@@ -127,7 +127,8 @@ DUSP6, PCAT2, DHCR7, SCD, MTCO2P2, MT-CO2, MTCO1P40, MIR12136, LDLR, INSIG1, LIN
 <br>
 <br>
 Narci et.al. (2022) indicates that the expression profiles of Huh7 and Mahlavu cells shows different patterns in terms of the separation of DEGs into different groups. This result is also supported based on the figure 1 heatmap above. That is, the DEGs of Huh7 cells were divided into more groups than the Mahlavu cells. The DEGs of Huh7 were found to vary in different treatments widely. Moreover, the genes expression profiles of the EGR1, LINC00641, MIR6723, FOSB and ACTA2 are observed to vary in different treatment groups.
-
+<br>
+<br>
 EGR1 gene is differentially expressed in different treatment groups. It is downregulated in H-S-Alpha, H-Sor and H-S-Beta groups while it shows a slightly upregulation pattern in H-DMSO, H-Alpha M-DMSO, and M-S-Beta group. Woodson and Hall (2022) states that EGR1 is a transcription factor that belongs to the mammalian cell and has a multifunctional role that is capable to switch on/off gene expression profiles. The stimuli achieved by EGR1 gene is various and range from apoptosis, growth factor change, cytokines and stress related responses. Moreover, it is stated that it has a significant role in the signaling pathways and is considered to be a convergence point. The experimental design conducted in the given article Narci et.al. (2022), different cell lines Huh7 and Mahlavu hepatocellular carninoma cells are treated under different multikinase inhibitors alpha and beta and a fda approved drug sorafenib. Those multikinase inhibitors and drugs has a impact on the pathway PI3K/Akt/mTOR. Observing the change in the expression profile of transcription factor EGR1 it can be observed that H-S-Beta, H-S-Alpha and H-SOR groups downregulate EGR1 gene contrary to the H-DMSO group where EGR1 is upregulated.
 <br>
 <br>
