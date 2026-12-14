@@ -79,8 +79,15 @@ _Table 1 explains results to the differentially expressed gene values of both  s
 <br>
 ## Figure 1
 <br>
+<br>
+<br>
+<br>
+<br>
 
 <img width="383" height="484" alt="heatmapEkran Alıntısı" src="https://github.com/user-attachments/assets/0c59045d-2af7-41fd-9be8-05491e282a66" />
+<br>
+<br>
+<br>
 <br>
 #Figure 1 shows the heatmap results of the both Huh7 and Mahlavu cell lines under the given single sorafenib, alpha, beta and their combinatiorial treatments. In the figure, it can be observed that based on the table 1 the most significantly upregulated and downregulated treatment groups were selected. Furthermore, the remaining groups which are absent in the heatmap analysis figure were the groups which not presenet prominent differentially expressed genes in their treatment groups.
 <br>
