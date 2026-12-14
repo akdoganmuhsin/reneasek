@@ -97,21 +97,27 @@ Given figure 1 it can be observed together with the table 1 results, H-Sor group
 
 
 Given groups H-DMSO, H-Alpha and H-SOR and H-S-Alpha groups presented genes will be determined and identified on their functional roles then to be compared with each other to investigate on the gene groups that are expressed differentially.
-
+<br>
 Groups            GENE LIST
 
+<br>
 H-DMSO        :      group 1 and group 2 genes were downregulated, group 3 genes were upregulated 
+<br>
 H-ALPHA       :  group 2 genes prominently upregulated, group 3 genes upregulated, group 1 genes downregulated
+<br>
 H-S-ALPHA     :   group 1 and group 3 genes were downregulated while group 2 genes slightly upregulated 
+<br>
 H-SOR         : group2 and group 3 genes downregulated
-
+<br>
 Group 1:
 PLA2G4C, NRG1, HDAC9, MT1B, RBM24, BIRC3, MT1E, MT2A, CASZ1, NEURL3, MT1X, CXCL10, MT1F, TBX4, CLDN19, MAP2K6, SLC40A1
+<br>
 Group 2:
 MGC16275, RBPJL, MATN4, OR5AU1, SELPLG, CASS4, TMEM119, OPRD1, MPIG6B, LOC105378644, PDE1B, NCKAP1L, RASSF2, AFM, CFAP61, PAK6, CHD5
+<br>
 Group 3:
 DUSP6, PCAT2, DHCR7, SCD, MTCO2P2, MT-CO2, MTCO1P40, MIR12136, LDLR, INSIG1, LINC03040, ACTA2, IGFL2-AS1, LINC02582, LOC124902477, ETV5, MTCO1P53, MRC2, KCNE4, EGR1, SPRY4, CPA4, CHAC1, SLC1A5, SOCS1, PCNA, DUSP5
-
+<br>
 
 
 
