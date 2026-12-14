@@ -96,6 +96,9 @@ _Table 1 explains results to the differentially expressed gene values of both  s
 #In this part single treatment groups of the genes either Sorafenib or alpha group will be discussed based on their expression profiles in figure 1. The single treatment of sorafenib and alpha groups under the cell line Huh7 and their corresponding expression profiles differs prominently. While sorafenib treatment reverses the expression profiles observed under H-DMSO group, alpha groups represents similar expression profile with some significant upregulation of the gene lineage clade in the middle of the gene tree in the heatmap. In the following discussion those group of genes will be carried out under GO/KEGG enrichment analysis to investigate on their functional profiles.
 
 
+Given groups H-DMSO, H-Alpha and H-SOR and H-S-Alpha groups presented genes will be determined and identified on their functional roles then to be compared with each other to investigate on the gene groups that are expressed differentially.
+
+
 
 
 
