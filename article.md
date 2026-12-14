@@ -91,7 +91,7 @@ _Table 1 explains results to the differentially expressed gene values of both  s
 <br>
 <br>
 <br>
-## Given figure 1 it can be observed together with the table 1 results, H-Sor group includes genes that are significantly upregulated. Comparing the H-DMSO group given in figure 1 to the H-SOR treatment it can be observed that some group of gene lineages are upregulated such as PLA2G4C, NRGC1, HDAC9, MT1B, RBM24, BIRC3, and some other group genes. Moreover, in this group, MT1X and MT1B genes were the two of the prominent gene groups that are upregulated contrary to the H-DMSO group. The M-DMSO group and H-DMSO group represented expressed genes were similar to each other together of the some differences. That is, 
+#Given figure 1 it can be observed together with the table 1 results, H-Sor group includes genes that are significantly upregulated. Comparing the H-DMSO group given in figure 1 to the H-SOR treatment it can be observed that some group of gene lineages are upregulated such as PLA2G4C, NRGC1, HDAC9, MT1B, RBM24, BIRC3, and some other group genes. Moreover, in this group, MT1X and MT1B genes were the two of the prominent gene groups that are upregulated contrary to the H-DMSO group. The M-DMSO group and H-DMSO group represented expressed genes were similar to each other together of the some differences. That is, 
 
 
 
