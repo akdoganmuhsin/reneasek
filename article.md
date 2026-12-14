@@ -130,14 +130,19 @@ EGR1 gene is differentially expressed in different treatment groups. It is downr
 <br>
 <br>
 Woodson, C. M., & Kehn-Hall, K. (2022). Examining the role of EGR1 during viral infections. Frontiers in microbiology, 13, 1020220. 
+<br>
 https://doi.org/10.3389/fmicb.2022.1020220
 <br>
 <br>
 <br>
-Narci, K., Kahraman, D. C., Koyas, A., Ersahin, T., Tuncbag, N., & Atalay, R. C. (2022). Context dependent isoform specific PI3K inhibition confers drug resistance in hepatocellular carcinoma cells. BMC cancer, 22(1), 320. https://doi.org/10.1186/s12885-022-09357-y
+Narci, K., Kahraman, D. C., Koyas, A., Ersahin, T., Tuncbag, N., & Atalay, R. C. (2022). Context dependent isoform specific PI3K inhibition confers drug resistance in hepatocellular carcinoma cells. BMC cancer, 22(1), 320.
+<br>
+https://doi.org/10.1186/s12885-022-09357-y
 <br>
 <br>
-Skelton, P. D., Stan, R. V., & Luikart, B. W. (2020). The Role of PTEN in Neurodevelopment. Molecular neuropsychiatry, 5(Suppl 1), 60–71. https://doi.org/10.1159/000504782
+Skelton, P. D., Stan, R. V., & Luikart, B. W. (2020). The Role of PTEN in Neurodevelopment. Molecular neuropsychiatry, 5(Suppl 1), 60–71.
+<br>
+https://doi.org/10.1159/000504782
 <br>
 <br>
 
