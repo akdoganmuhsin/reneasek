@@ -3,3 +3,4 @@
 **2426963**
 ### Differential Expression Analysis of Hepatocellular Carcinoma Cell Samples
 ## Introduction
+#The aim of this study is to investigate on the differentially expressed genes of the samples under different cell lines. PTEN adequate Huh7 and deficient Mahlavu cell lines are given under different treatments. Those treatments include Sorafenib, multikinase inhibitors which are named as alpha and beta and combination of Sorafenib to these multikinase inhibitors as S-Alpha and S-Beta. There is a control group including H-DMSO and M-DMSO, and the treatment groups for each cell line,H-SOR, H-Alpha, H-Beta, H-S-Alpha, and H-S-Beta, in total 6 for each group and 12 samples.
