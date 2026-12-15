@@ -13,9 +13,9 @@ DeSeq table, DeSeq Heatmap.
 <br>
 ## Discussion
 <br>
-## REFERENCES 
+
+## References 
+
 <br>
-Narci
-<br>
-##End 
+Narci et.al. (2022), Context dependent Inhibition of Isoform Specific Multi-Kinase Inhibitor
 
