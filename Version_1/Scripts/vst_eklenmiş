@@ -1,0 +1,123 @@
+## deseq analizi adımları
+
+
+
+```{rmd}
+
+
+
+library(DESeq2)
+library(ggplot2)
+
+# 1. Çalışma Dizini
+setwd("/arf/scratch/muakdogan/acacar/Raw_Reads")
+
+
+#analizin devam eden bu kısmında gene_read_counts dosyalarının da input olarak kullanıldığı ve bu doğrultuda analizlerin devam ettirildiği süreçtir.
+# 2. Sayım Matrisini Oku
+counts <- read.table("gene_read_counts.txt", header = TRUE, row.names = 1, check.names = FALSE)
+
+# Numune İsimleri ve Grupların Tanımlanması
+sample_names <- colnames(counts)
+
+cell_type <- ifelse(grepl("^H-", sample_names), "H", "M")
+treatment <- sub("^[HM]-", "", sample_names)
+treatment <- gsub("-", "_", treatment)
+
+colData <- data.frame(
+  row.names = sample_names,
+  CellType = factor(cell_type),
+  Treatment = factor(treatment, levels = c("DMSO", "SOR", "ALPHA", "S_ALPHA", "BETA", "S_BETA"))
+)
+
+cat("--- Deneysel Tasarım Matrisi (colData) ---\n")
+print(colData)
+
+# 3. DESeqDataSet Nesnesini Oluştur ve Filtrele
+
+
+dds <- DESeqDataSetFromMatrix(
+  countData = counts,
+  colData = colData,
+  design = ~ CellType + Treatment
+)
+#design kısmı burada hücre hattı ve tedavi yönteminin birleştirildiği şekilde tanımlanır.
+keep <- rowSums(counts(dds)) >= 10
+#burada filtreleme adımı mevcut 10dan az olan okuma sayılı genler atılıyor.
+dds <- dds[keep,]
+
+# 4. DESeq2 Analizini Çalıştır
+dds <- DESeq(dds)   # tek satırın yaptığı üç iş
+#ilgili kısmın size factor normalizasyon(derinlik farkları düzeltilmesi)
+#dispersiyon tahmini, varyans parametresi ve shrinkage ile ilgili tahminler yapar.
+# model uydurma ve wald testi her gen için katsayıların ve
+#anlamlılığın hesaplanması
+
+# 5. PCA Grafiğini Kaydet
+#burada variance stabilizing transformation görüyoruz
+#ham sayımlar varyansı log benzeri ölçeğe dönüştürür(ortalamaya bağımlı olmaktan çıkarır)
+vsd <- vst(dds, blind = FALSE)
+library(org.Hs.eg.db)
+
+# 5. PCA ve Normalize VST Matrisini Kaydet
+vsd <- vst(dds, blind = FALSE)
+vst_mat <- assay(vsd)
+
+# Entrez ID'leri Gen Sembollerine (SYMBOL) çevir ve tekrar edenleri birleştir
+symbols <- mapIds(org.Hs.eg.db,
+                  keys      = rownames(vst_mat),
+                  column    = "SYMBOL",
+                  keytype   = "ENTREZID",
+                  multiVals = "first")
+
+valid   <- !is.na(symbols)
+vst_sym <- rowsum(vst_mat[valid, ], group = symbols[valid]) / as.vector(table(symbols[valid])[unique(symbols[valid])])
+
+# İlgili dosyayı dışa aktar
+write.csv(vst_sym, "Normalized_VST_Matrix_12Samples.csv")
+pca_data <- plotPCA(vsd, intgroup = c("CellType", "Treatment"), returnData = TRUE)
+percentVar <- round(100 * attr(pca_data, "percentVar"))
+#üst kısımda blind false demek grup farklarının varyansa dahil edilmesi demek. true olsaydı tamamen tarafsız olurdu
+pca_plot <- ggplot(pca_data, aes(PC1, PC2, color = Treatment, shape = CellType)) +
+  geom_point(size = 4) +
+  xlab(paste0("PC1: ", percentVar[1], "% variance")) +
+  ylab(paste0("PC2: ", percentVar[2], "% variance")) +
+  ggtitle("PCA - RNA-Seq Numune Dağılımları") +
+  theme_minimal()
+
+ggsave("PCA_plot.png", plot = pca_plot, width = 7, height = 5)
+
+# 6. Toplu Karşılaştırma Döngüsü (Contrasts)
+contrasts_list <- list(
+  "SOR_vs_DMSO"     = c("Treatment", "SOR", "DMSO"),
+  "ALPHA_vs_DMSO"   = c("Treatment", "ALPHA", "DMSO"),
+  "S_ALPHA_vs_DMSO" = c("Treatment", "S_ALPHA", "DMSO"),
+  "BETA_vs_DMSO"    = c("Treatment", "BETA", "DMSO"),
+  "S_BETA_vs_DMSO"  = c("Treatment", "S_BETA", "DMSO"),
+  "S_ALPHA_vs_ALPHA"= c("Treatment", "S_ALPHA", "ALPHA"),
+  "S_BETA_vs_BETA"  = c("Treatment", "S_BETA", "BETA")
+)
+#  yukarda da görüldüğü gibi bu vektör faktör, pay ve payda olacak şekilde bir karşılaştırmanın yapıldığı ele alındığı şekildir.
+summary_stats <- data.frame(Comparison = character(), Total_DEG = integer(), stringsAsFactors = FALSE)
+
+cat("\n=== Karşılaştırmalar Hesaplanıyor ===\n")
+for(c_name in names(contrasts_list)) {
+  res <- results(dds, contrast = contrasts_list[[c_name]])
+  res_ordered <- res[order(res$padj), ]
+  sig_genes <- subset(res_ordered, padj < 0.05 & abs(log2FoldChange) > 1)
+
+  # Çıktıları csv olarak kaydet
+  write.csv(as.data.frame(res_ordered), file = paste0("DESeq2_all_", c_name, ".csv"))
+  write.csv(as.data.frame(sig_genes), file = paste0("DESeq2_sig_", c_name, ".csv"))
+
+  deg_count <- nrow(sig_genes)
+  summary_stats <- rbind(summary_stats, data.frame(Comparison = c_name, Total_DEG = deg_count))
+  cat(sprintf("[ %-18s ] -> Anlamlı Gen Sayısı (padj < 0.05 & |log2FC| > 1): %d\n", c_name, deg_count))
+}
+
+write.csv(summary_stats, file = "DESeq2_summary_DEG_counts.csv", row.names = FALSE)
+cat("\n=== Tüm DESeq2 Karşılaştırmaları Başarıyla Tamamlandı ===\n")
+#lfc shrinkage lfcShrink() olmadığı için düşük sayımlı genlerde log2FC şişkin olabilir
+# 12 numune var burada da replikat yok 2 hücre hattı ile 5 tedavi var yani toplamda yedi katsayı var 12 örnekten geriye beş serbestlik derecesi kalıyor. istatistiksel güvenin sınırlı olduğundan bahsedilmiş.
+
+
