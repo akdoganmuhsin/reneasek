@@ -1,5 +1,5 @@
 
-##Version 1
+# Version 1
 
 dis version is developed after feedback collected on the METTİNG at 14.12.2026 INformatics Institute.
 VST Normalized dosyası nereden geliyor net değil.
