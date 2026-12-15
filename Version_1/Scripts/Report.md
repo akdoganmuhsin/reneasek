@@ -11,6 +11,34 @@ For this study the method is the make gene quantification with tool Kallisto and
 ## Results
 DeSeq table, DeSeq Heatmap.
 <br>
+<br>
+<br>
+Figure 1
+<br>
+<img width="2100" height="1500" alt="Kallisto_PCA_plot" src="https://github.com/user-attachments/assets/3a97c1de-9d3e-4872-bd8f-6520e62534c2" />
+<br>
+Figure 1. This PCA plot explains.
+<br>
+<br>
+Figure 2
+<br>
+<br>
+<br>
+<img width="2991" height="1503" alt="Kallisto_DEG_Summary_Table" src="https://github.com/user-attachments/assets/a951ffde-4489-4a6e-8858-ead72be71572" />
+<br>
+Figure 2. This figure explains
+<br>
+<br>
+<br>
+Figure 3
+<br>
+<img width="2850" height="3450" alt="Kallisto_Top50_3Groups_Split_Heatmap" src="https://github.com/user-attachments/assets/91c1c4a5-4317-4fbd-ba3a-2247eed7c0d1" />
+<br>
+Figure 3. This figur explains.
+<br>
+<br>
+
+
 ## Discussion
 <br>
 
