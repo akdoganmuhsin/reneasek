@@ -9,7 +9,7 @@ The aim of this study is to investigate on the differentially expressed genes of
 For this study the method is the make gene quantification with tool Kallisto and use those gene counts to make DeSeq analysis in R environment. DeSeq outcomes are given as table and heatmap results.
 <br>
 ## Results
-DeSeq table, DeSeq Heatmap.
+The analysis and gene quantification, differentially expressed gene analysis of Huh7 and Mahlavu cell lines of different treatment groups sorafenib, alpha, beta, S-Alpha, and S-Beta are given as DeSeq table in figure 2, the number of upregulated, downregulated, and total number of genes is shown. The figure 1 shows the principal component analysis of each cell line Huh7 and Mahlavu and treatment groups observed to be separated in PCA1 %97 and PCA2 %1 variance. Furthermore, the figure 3 shows the heatmap analyis of given samples based on Huh7-Dominant, Mahlavu-Dominant and shared responses of the top 50 genes selected based on the significance of log2fc and padj values.
 <br>
 <br>
 <br>
