@@ -35,7 +35,9 @@ The analysis and gene quantification, differentially expressed gene analysis of 
 <img width="2850" height="3450" alt="Kallisto_Top50_3Groups_Split_Heatmap" src="https://github.com/user-attachments/assets/91c1c4a5-4317-4fbd-ba3a-2247eed7c0d1" />
 <br>
 **Figure 3**. This figur explains the heatmap of given treatments that are filtered out to be significant under the log2fc, p-adj value parameters the top 50 genes. The reponse pattern is shown that the shared responses of Huh7 and Mahlavu Cells, Huh7-Dominant, and Mahlavu-Dominant given two of the cell lines Huh7 and Mahlavu and different treatment groups to each cell line, sorafenib, alpha, beta, S-Alpha, and S-Beta.
+<br>
 **Gene Enrichment Analysis**
+<br>
 The functional profiling of the genes that have specific features such as shared with two of the groups, dominantly exists with a group are investigated with the tool Go:Profiler.
 <br>
 <br>
