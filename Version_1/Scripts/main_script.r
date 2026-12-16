@@ -286,24 +286,38 @@ lfc_pool <- lfc_all[deg_pool, ]
 top50_df <- data.frame(
   Gene      = deg_pool,
     
+#burada h ve m hattı için en buyuk mutlak degere sahip log2fc degerlerini secer
+#burada 1-5 ilk bes sutunken 6-10 da aynı şekilde sutunaralıgını ifade eder.
+
+    
   Max_Abs_H = round(apply(abs(lfc_pool[, 1:5]),  1, max), 3),
   Max_Abs_M = round(apply(abs(lfc_pool[, 6:10]), 1, max), 3),
+
+# on tedavı boyunca log2fc varyansı
   var_lfc   = apply(lfc_pool, 1, var),
+#burada da deg pool yapıyor yani gen kaç numunede deg çıktı
   n_sig     = as.numeric(table(factor(deg_list$Gene, levels = deg_pool))),
+#gen huh7 ve mahlavuda deg listesinde var mı kontrol eder
   Sig_in_H  = deg_pool %in% deg_list$Gene[deg_list$Cell == "Huh7"],
   Sig_in_M  = deg_pool %in% deg_list$Gene[deg_list$Cell == "Mahlavu"],
   stringsAsFactors = FALSE
 ) %>%
+
+#aşağda da etki skoru var burada en buyuk degisimi varyansı 0.5 x onemli olma sayısını hesaba katar
+#her biri  z skoruna cevrilerek aynı olcege getiriliyormus
   mutate(
     impact_score = scale(pmax(Max_Abs_H, Max_Abs_M))[, 1] + scale(var_lfc)[, 1] + 0.5 * scale(n_sig)[, 1],
+#iki hucrede de deg yada iki hucrede de guclu >=1.5 ise ortak      
     Group = case_when(
       (Sig_in_H & Sig_in_M) | (Max_Abs_H >= 1.5 & Max_Abs_M >= 1.5) ~ "Shared_Both_Cells",
+        # degilse ve huh7 etkisi daha buyukse huh7 ye ozgu
       Max_Abs_H >= Max_Abs_M                                        ~ "Huh7_Dominant",
       TRUE                                                          ~ "Mahlavu_Dominant"
+#geri kalan da mahlavuya ozgu oluyor ust satıra gore
     )
   ) %>%
   arrange(desc(impact_score)) %>%
-  slice_head(n = 50)
+  slice_head(n = 50)    #elli tane geni slice ediyor
 
 write.csv(top50_df, "Kallisto_Top50_3Groups_Classification.csv", row.names = FALSE)
 
@@ -384,5 +398,5 @@ do.call(pheatmap, c(list(
 
 cat("Pipeline tamamlandı. Tüm PNG, CSV ve TXT dosyaları çalışma dizinine kaydedildi.\n")
 
-
+#son simdilik tekrardan elıme sasglık
 
