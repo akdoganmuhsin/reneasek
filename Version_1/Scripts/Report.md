@@ -26,7 +26,7 @@ DeSeq table, DeSeq Heatmap.
 <br>
 <img width="2991" height="1503" alt="Kallisto_DEG_Summary_Table" src="https://github.com/user-attachments/assets/a951ffde-4489-4a6e-8858-ead72be71572" />
 <br>
-**Figure 2**. This figure explains the gene counts of each treatment group given to Huh7 and Mahlavu cell lines. It can be observed that the H-Alpha and H-S-Beta groups has upregulated genes prominently. Comprary to the downregulated and upregulated gene numbers, H-Sor, H-S-Alpha, M-Sor, M-Alpha, and M-Beta has similar numbers of genes. Moreover, M-S-Beta group includes genes that are significantly upregulated.
+**Figure 2**. This figure explains the gene counts of each treatment group given to Huh7 and Mahlavu cell lines. It can be observed that the H-Alpha and H-S-Beta groups has upregulated genes prominently. Comprary to the downregulated and upregulated gene numbers, H-Sor, H-S-Alpha, M-Sor, M-Alpha, and M-Beta has similar numbers of genes. Moreover, M-S-Beta group includes genes that are significantly downregulated.
 <br>
 <br>
 <br>
