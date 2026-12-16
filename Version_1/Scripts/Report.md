@@ -17,7 +17,7 @@ DeSeq table, DeSeq Heatmap.
 <br>
 <img width="2100" height="1500" alt="Kallisto_PCA_plot" src="https://github.com/user-attachments/assets/3a97c1de-9d3e-4872-bd8f-6520e62534c2" />
 <br>
-**Figure 1**. This PCA plot explains.
+**Figure 1**. This PCA plot explains the variation that belongs to different cell lines and each treatment group. The treatment groups are well separated to cell lines. The PC1 explains the distribution from the left-right direction that groups distributed based on their cell line type Huh7 and Mahlavu PC1 %97. On the other hand, the PCA2 %1 explains the separation from top-bottom direction the different treatment groups. PCA1 %97 indicates that the groups mainly and significantly separated based on the type of the cell line. On the other hand, the variation explained by the PCA2 is lower and less significant effect besides of the type of the cell line. 
 <br>
 <br>
 **Figure 2**
