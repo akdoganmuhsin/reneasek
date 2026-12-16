@@ -34,7 +34,7 @@ DeSeq table, DeSeq Heatmap.
 <br>
 <img width="2850" height="3450" alt="Kallisto_Top50_3Groups_Split_Heatmap" src="https://github.com/user-attachments/assets/91c1c4a5-4317-4fbd-ba3a-2247eed7c0d1" />
 <br>
-**Figure 3**. This figur explains.
+**Figure 3**. This figur explains the heatmap of given treatments that are filtered out to be significant under the log2fc, p-adj value parameters the top 50 genes. The reponse pattern is shown that the shared responses of Huh7 and Mahlavu Cells, Huh7-Dominant, and Mahlavu-Dominant.
 <br>
 <br>
 
