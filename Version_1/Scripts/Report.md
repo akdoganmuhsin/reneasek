@@ -38,7 +38,7 @@ The analysis and gene quantification, differentially expressed gene analysis of 
 <br>
 **Gene Enrichment Analysis**
 <br>
-The functional profiling of the genes that have specific features such as shared significantly with two of the groups or dominantly exists within a group are investigated with the tool Go:Profiler.
+The functional profiling of the genes that have specific features such as shared significantly with two of the groups or dominantly exists within a group are investigated with the tool Go:Profiler an annotation tool based on gene presence in the sample is used
 <br>
 <br>
 
