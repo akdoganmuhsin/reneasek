@@ -1,4 +1,4 @@
-#Kısım A
+**Kısım A**
 
 # 1. Miniconda hook'unu aktif et ve mevcut ortamları gör
 eval "$(/arf/home/muakdogan/miniconda3/bin/conda shell.bash hook)"
@@ -13,12 +13,16 @@ kallisto version
 gffread --version
 
 
-#Kısım B
+**Kısım B**
 cd /arf/scratch/muakdogan/acacar
-gffread -w transcripts.fa -g reference.fa annotation.gtf
+#gtf'teki her transkriptin ekzon koordinatlarını genom üzerinden birleştirip transkript dizisini çıkarır.
+gffread -w transcripts.fa -g reference.fa annotation.gtf  
 head -n 4 transcripts.fa
 
-Kısım C
+# üst kısımda transcript.fa çıktı transkript fasta dosyasıdır, reference.fa da genom fasta dosyasıdır. annotation.gtf de gen transkript anotasyonunu içeren dosyadır.
+# head komutu ile başlayan kısım da fasta nın ilk dört satırına bakıp dosyanın düzgünlüğünü kontrol eder.
+
+**Kısım C**
 
 cd /arf/scratch/muakdogan/acacar
 
@@ -68,6 +72,7 @@ mkdir -p Kallisto_Quant
 
 # 4. 12 tek uçlu (single-end) FASTQ dosyasını sırayla kuantifiye et
 for fq in Raw_Reads/*.fq.gz; do
+#yol kısmını atıp sadece dosya adını alıyormuş.
     fname=$(basename "$fq")
     id=$(echo "$fname" | grep -oP '(?<=-)\d{3}(?=_L)')
     sname="${SAMPLE_MAP[$id]}"
@@ -79,12 +84,12 @@ for fq in Raw_Reads/*.fq.gz; do
 
     echo "[+] İşleniyor: $sname (ID: $id) <- $fname"
     kallisto quant \
-        -i transcripts.idx \
-        -o "Kallisto_Quant/${sname}" \
-        --single \
-        -l 200 \
-        -s 20 \
-        -t 56 \
+        -i transcripts.idx \   #index dosyası
+        -o "Kallisto_Quant/${sname}" \    #çıktı klasörü
+        --single \    #tek uçlu okumalar
+        -l 200 \      #tahmini ortalama fragman uzunluğu
+        -s 20 \       #fragman uzunluğu standart sapması
+        -t 56 \          #iş parçacığı sayısı
         "$fq"
 done
 
@@ -94,19 +99,20 @@ EOF
 sbatch sub_kallisto.sh
 
 
-#Kısım D
+**Kısım D**
 
 cd /arf/scratch/muakdogan/acacar
 
 # annotation.gtf içinden transcript_id -> gene_name (veya yoksa gene_id) haritasını çıkar
-awk -F'\t' '$3 == "transcript" {
-    match($9, /transcript_id "([^"]+)"/, tx);
-    match($9, /gene_name "([^"]+)"/, gn);
-    match($9, /gene_id "([^"]+)"/, gi);
-    g = (gn[1] != "" ? gn[1] : gi[1]);
-    if (tx[1] != "" && g != "") print tx[1] "\t" g;
+awk -F'\t' '$3 == "transcript" {      #sadece transkript satırlarını işliyor
+    match($9, /transcript_id "([^"]+)"/, tx);     #sırasıyla transkript id, gene name ve gene id değerleridir
+    match($9, /gene_name "([^"]+)"/, gn);   
+    match($9, /gene_id "([^"]+)"/, gi);     
+    g = (gn[1] != "" ? gn[1] : gi[1]);    
+    if (tx[1] != "" && g != "") print tx[1] "\t" g; # (son üç satır) gene name varsa yoksa gene id kullanır ikisi de doluysa transkript<>gen yazdırır.
 }' annotation.gtf | sort -u > tx2gene.tsv
 
+#aşağıdaki kod satırı kuantifikasyon sonuçlarını ve tx2gene dosyasını tek bir sıkıştırılmış arşive kaydeder.
 head -n 5 tx2gene.tsv
 tar -czvf kallisto_results_for_local.tar.gz Kallisto_Quant/ tx2gene.tsv
 
@@ -117,15 +123,17 @@ scp muakdogan@172.16.6.11:/arf/scratch/muakdogan/acacar/kallisto_results_for_loc
 
 
 
-#Kısım E
+**Kısım E**
 
 if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 
 BiocManager::install(c("tximport", "DESeq2", "rhdf5"), update = FALSE, ask = FALSE)
+#deseq normalizasyon ve diferansiyel ifade kontrolu yapar
+# rhdf5 kallistonun .h5 dosyalarını okur
+#tximport kallisto çıktısını gen düzeyine toplar
 
-
-# Kısım D Deseq kısmı
+**Kısım F Deseq kısmı**
 
 # ==============================================================================
 # KALLISTO + TXIMPORT + DESEQ2 & RESPONSE-STRATIFIED HEATMAP PIPELINE
@@ -146,25 +154,27 @@ BiocManager::install(c("tximport", "DESeq2", "rhdf5"), update = FALSE, ask = FAL
 #### 0. Ortam Kurulumu ve Yardımcı Fonksiyonlar ####
 setwd("C:/Users/Sistem-PC/Desktop/şanslı/ACACAR")
 
-library(tximport)
-library(DESeq2)
-library(dplyr)
-library(ggplot2)
-library(pheatmap)
-library(gridExtra)
-library(grid)
+library(tximport)    #kallisto ile gen düzeyi sayımı
+library(DESeq2)      #normalizasyon, vst
+library(dplyr)        #veri işleme kütüphanesi
+library(ggplot2)     #gg
+library(pheatmap)    #heatmap 
+library(gridExtra)   #tablo ozellikleri
+library(grid)         #metin ve tablo ozellikleri
 
+
+#burada dmso dışındaki bes tedavi grubu var
 treatments_only <- c("SOR", "ALPHA", "BETA", "S-ALPHA", "S-BETA")
 
 ann_col <- data.frame(
-  Cell_Line = rep(c("Huh7", "Mahlavu"), each = 5),
-  Treatment = rep(treatments_only, times = 2),
+  Cell_Line = rep(c("Huh7", "Mahlavu"), each = 5),   #heatmap sütun anotasyonları
+  Treatment = rep(treatments_only, times = 2),       #tedavi listesi iki kez tekrarlanıyor
   row.names = c(paste0("H-", treatments_only), paste0("M-", treatments_only))
-)
+)    #raw names adlarını ekliyor
 
 # Seçilen gen kümesi için eşleşik DMSO kontrolüne göre log2FC matrisi oluşturur
 build_lfc <- function(vst_m, genes) {
-  sapply(rownames(ann_col), function(s) {
+  sapply(rownames(ann_col), function(s) {       #burasında doğru deney grubunu doğru kontrol grubuyla eşleşmesini sağlıyor
     ctrl <- ifelse(startsWith(s, "H-"), "H-DMSO", "M-DMSO")
     vst_m[genes, s] - vst_m[genes, ctrl]
   })
@@ -181,7 +191,8 @@ if (!file.exists(vst_file)) {
     row.names = c("H-DMSO", "H-SOR", "H-ALPHA", "H-S-ALPHA", "H-BETA", "H-S-BETA",
                   "M-DMSO", "M-SOR", "M-ALPHA", "M-S-ALPHA", "M-BETA", "M-S-BETA")
   )
-  
+
+#her numunenin abundance.tsv yolunu, numune adlarıyla isimlendirilmiş vektör yapar
   files <- setNames(
     file.path("Kallisto_Quant", rownames(samples_df), "abundance.tsv"),
     rownames(samples_df)
@@ -190,11 +201,14 @@ if (!file.exists(vst_file)) {
   
   tx2gene <- read.delim("tx2gene.tsv", header = FALSE, col.names = c("TXNAME", "GENEID"))
   txi     <- tximport(files, type = "kallisto", tx2gene = tx2gene, ignoreTxVersion = TRUE)
-  
+  #burada da tximport nesnesinden deseq2 veri setini yani hücre tipi ve tedavi yöntemini birleştirir
   dds <- DESeqDataSetFromTximport(txi, colData = samples_df, design = ~ CellType + Treatment)
+#toplam sayımı ondan az olan genleri eler ardın da deseq i çalıştırır.
   dds <- DESeq(dds[rowSums(counts(dds)) >= 10, ])
-  
+
+#varyans sabitleyici dönüşüm vst ile blind= false tasarım bilgisini kullanır
   vst_mat <- assay(vst(dds, blind = FALSE))
+#sonraki hesaplamalarda çalıştırmamak için diske yazar
   write.csv(vst_mat, vst_file)
 } else {
   vst_mat <- as.matrix(read.csv(vst_file, row.names = 1, check.names = FALSE))
@@ -202,14 +216,24 @@ if (!file.exists(vst_file)) {
 
 
 #### 2. Hücre Hattına Özel DEG Seçimi ve Özet PNG Tablosu ####
+
+#numuneler arasında standard sapması 0.1den büyük yani değişken genleri tutar
 vst_active <- vst_mat[apply(vst_mat, 1, sd) > 0.1, ]
+#bu genler için her tedavinin kendi dmso suna göre log2fc matrisi
 lfc_all    <- build_lfc(vst_active, rownames(vst_active))
 
+
+#dmso dışındaki numuneler için (on adet) deg listesini cıkarır
 deg_list <- lapply(rownames(ann_col), function(s) {
   is_H   <- startsWith(s, "H-")
+#burada huh için mutlak değeri 2 mahlavu için de 1.5 tan buyuk eşit olanları kaydediyor.
   cutoff <- ifelse(is_H, 2.0, 1.5)
   lfc    <- lfc_all[, s]
+#ampirik p kısmında ise log2fc z skoruna çeviriyor normal dağılıma göre iki yönlü p ortaya çıkarıyor
+#dağılımın uc degerlerini buluyor #replikat yoksa klasik bir yaklaşımdır
   p_emp  <- 2 * pnorm(-abs(as.numeric(scale(lfc))))
+
+#burada hem eşiği hem de p<0.01 olan genlerin indeksleri
   idx    <- which(abs(lfc) >= cutoff & p_emp < 0.01)
   
   data.frame(
@@ -222,7 +246,7 @@ deg_list <- lapply(rownames(ann_col), function(s) {
     stringsAsFactors = FALSE
   )
 }) %>% bind_rows()
-
+#  hücre x tedavi bazında yuakrı aşağı ve toplam deg sayılarını belirler
 deg_summary <- deg_list %>%
   group_by(Cell, Treatment) %>%
   summarise(
@@ -261,6 +285,7 @@ lfc_pool <- lfc_all[deg_pool, ]
 
 top50_df <- data.frame(
   Gene      = deg_pool,
+    
   Max_Abs_H = round(apply(abs(lfc_pool[, 1:5]),  1, max), 3),
   Max_Abs_M = round(apply(abs(lfc_pool[, 6:10]), 1, max), 3),
   var_lfc   = apply(lfc_pool, 1, var),
